@@ -1,4 +1,4 @@
-//! Integration tests for Vectra-Core
+//! Integration tests for Nyx-Core
 //! 
 //! These tests verify the complete functionality of the vector database
 //! including persistence, search accuracy, and performance characteristics.

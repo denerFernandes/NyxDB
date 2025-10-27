@@ -1,13 +1,13 @@
 use criterion::{black_box, criterion_group, criterion_main, Criterion, BenchmarkId};
-use vectra_core::{VectraDB, Metric};
+use nyx_core::{NyxDB, Metric};
 use std::collections::HashMap;
 
 fn generate_random_vector(dim: usize) -> Vec<f32> {
     (0..dim).map(|i| (i as f32 * 0.1) % 1.0).collect()
 }
 
-fn setup_database(size: usize, dim: usize) -> VectraDB {
-    let mut db = VectraDB::new_temp(Metric::Cosine);
+fn setup_database(size: usize, dim: usize) -> NyxDB {
+    let mut db = NyxDB::new_temp(Metric::Cosine);
     
     for i in 0..size {
         let vector = generate_random_vector(dim);
@@ -50,7 +50,7 @@ fn bench_insertion_performance(c: &mut Criterion) {
     let mut group = c.benchmark_group("vector_insertion");
     
     for dim in [64, 128, 256, 512].iter() {
-        let mut db = VectraDB::new_temp(Metric::Cosine);
+        let mut db = NyxDB::new_temp(Metric::Cosine);
         let vector = generate_random_vector(*dim);
         
         group.bench_with_input(
@@ -75,7 +75,7 @@ fn bench_batch_operations(c: &mut Criterion) {
     let mut group = c.benchmark_group("batch_operations");
     
     for batch_size in [100, 500, 1000].iter() {
-        let mut db = VectraDB::new_temp(Metric::Cosine);
+        let mut db = NyxDB::new_temp(Metric::Cosine);
         let mut batch = Vec::new();
         
         for i in 0..*batch_size {
@@ -109,7 +109,7 @@ fn bench_different_metrics(c: &mut Criterion) {
     
     for metric in [Metric::Cosine, Metric::Euclidean].iter() {
         let db = {
-            let mut db = VectraDB::new_temp(*metric);
+            let mut db = NyxDB::new_temp(*metric);
             for i in 0..10_000 {
                 let vector = generate_random_vector(128);
                 db.insert(&format!("vec_{}", i), &vector)
@@ -144,7 +144,7 @@ fn bench_memory_usage(c: &mut Criterion) {
             dim,
             |b, &dim| {
                 b.iter(|| {
-                    let mut db = VectraDB::new_temp(Metric::Cosine);
+                    let mut db = NyxDB::new_temp(Metric::Cosine);
                     for i in 0..1000 {
                         let vector = generate_random_vector(dim);
                         db.insert(black_box(&format!("vec_{}", i)), black_box(&vector))

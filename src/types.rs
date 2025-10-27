@@ -1,4 +1,4 @@
-//! Core types and data structures for Vectra database
+//! Core types and data structures for Nyx database
 
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -209,7 +209,7 @@ pub struct DatabaseStats {
     pub memory_usage: u64,
 }
 
-/// Errors that can occur in Vectra operations
+/// Errors that can occur in Nyx operations
 #[derive(Error, Debug)]
 pub enum NyxError {
     #[error("Storage error: {0}")]

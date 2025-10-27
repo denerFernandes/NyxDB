@@ -1,4 +1,4 @@
-//! Unit tests for individual Vectra-Core modules
+//! Unit tests for individual Nyx-Core modules
 //! 
 //! These tests focus on testing individual components in isolation
 //! to ensure each module works correctly on its own.

@@ -577,7 +577,7 @@ mod tests {
     use tempfile::tempdir;
 
     #[test]
-    fn test_vectra_db_basic_operations() {
+    fn test_nyx_db_basic_operations() {
         let mut db = NyxDB::new_temp(Metric::Cosine);
         
         // Test insertion
@@ -683,7 +683,7 @@ mod tests {
     }
 
     #[test]
-    fn test_shared_vectra_db() {
+    fn test_shared_nyx_db() {
         let db = NyxDB::new_temp(Metric::Cosine);
         let shared_db = SharedNyxDB::new(db);
         

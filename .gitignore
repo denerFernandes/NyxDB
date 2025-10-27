@@ -41,7 +41,7 @@ Thumbs.db
 *.lib
 
 # Generated files
-vectra_core.h
+nyx_core.h
 bindings.h
 
 # Benchmarks

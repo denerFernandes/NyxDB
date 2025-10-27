@@ -1,4 +1,4 @@
-//! FFI (Foreign Function Interface) tests for Vectra-Core
+//! FFI (Foreign Function Interface) tests for Nyx-Core
 //! 
 //! These tests verify that the C interface works correctly and can be
 //! safely called from C/C++ applications.

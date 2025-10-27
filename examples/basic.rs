@@ -1,4 +1,4 @@
-//! Basic usage example for Vectra-Core
+//! Basic usage example for Nyx-Core
 //! 
 //! This example demonstrates:
 //! - Creating an in-memory database
@@ -10,7 +10,7 @@ use nyx_core::{NyxDB, Metric};
 use std::collections::HashMap;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    println!("🚀 Vectra-Core Basic Usage Example");
+    println!("🚀 Nyx-Core Basic Usage Example");
     println!("==================================\n");
 
     // Create an in-memory database with cosine similarity

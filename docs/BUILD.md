@@ -59,8 +59,8 @@ rustup target add x86_64-pc-windows-gnu
 
 ```bash
 # Clone the repository
-git clone https://github.com/vectra-db/vectra-core.git
-cd vectra-core
+git clone https://github.com/nyx-db/nyx-core.git
+cd nyx-core
 
 # Build in debug mode
 cargo build
@@ -95,8 +95,8 @@ sudo apt update
 sudo apt install -y build-essential pkg-config libssl-dev
 
 # Clone and build
-git clone https://github.com/vectra-db/vectra-core.git
-cd vectra-core
+git clone https://github.com/nyx-db/nyx-core.git
+cd nyx-core
 cargo build --release
 
 # Install system-wide (optional)
@@ -117,8 +117,8 @@ sudo dnf groupinstall -y "Development Tools"
 sudo dnf install -y openssl-devel pkg-config
 
 # Clone and build
-git clone https://github.com/vectra-db/vectra-core.git
-cd vectra-core
+git clone https://github.com/nyx-db/nyx-core.git
+cd nyx-core
 cargo build --release
 ```
 
@@ -132,8 +132,8 @@ xcode-select --install
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
 # Clone and build
-git clone https://github.com/vectra-db/vectra-core.git
-cd vectra-core
+git clone https://github.com/nyx-db/nyx-core.git
+cd nyx-core
 cargo build --release
 
 # For universal binaries (Intel + Apple Silicon)
@@ -157,8 +157,8 @@ sudo apt install -y build-essential pkg-config libssl-dev
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 source ~/.cargo/env
 
-git clone https://github.com/vectra-db/vectra-core.git
-cd vectra-core
+git clone https://github.com/nyx-db/nyx-core.git
+cd nyx-core
 cargo build --release
 ```
 
@@ -172,8 +172,8 @@ cargo build --release
 # Download from: https://rustup.rs/
 
 # Clone and build
-git clone https://github.com/vectra-db/vectra-core.git
-cd vectra-core
+git clone https://github.com/nyx-db/nyx-core.git
+cd nyx-core
 cargo build --release
 ```
 
@@ -318,7 +318,7 @@ cargo build --release --target wasm32-unknown-unknown
 cargo install cbindgen
 
 # Generate C header file
-cbindgen --config cbindgen.toml --crate vectra-core --output nyx_core.h
+cbindgen --config cbindgen.toml --crate nyx-core --output nyx_core.h
 
 # Or use the provided script (if available)
 ./scripts/generate_headers.sh

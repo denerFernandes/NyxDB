@@ -1,4 +1,4 @@
-//! Persistent storage example for Vectra-Core
+//! Persistent storage example for Nyx-Core
 //! 
 //! This example demonstrates:
 //! - Creating a persistent database
@@ -11,10 +11,10 @@ use std::collections::HashMap;
 use std::path::Path;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    println!("🚀 Vectra-Core Persistent Storage Example");
+    println!("🚀 Nyx-Core Persistent Storage Example");
     println!("=========================================\n");
 
-    let db_path = "/tmp/vectra_example_db";
+    let db_path = "/tmp/nyx_example_db";
     
     // Clean up any existing database
     if Path::new(db_path).exists() {
@@ -69,7 +69,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     // Save the database state
     println!("\n💾 Saving database to disk...");
-    db.save_index("/tmp/vectra_index")?;
+    db.save_index("/tmp/nyx_index")?;
     println!("✅ Database saved successfully!");
 
     // Simulate closing and reopening the database
@@ -109,7 +109,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     // Final save
     println!("\n💾 Final save...");
-    db_reloaded.save_index("/tmp/vectra_final_index")?;
+    db_reloaded.save_index("/tmp/nyx_final_index")?;
     println!("✅ Final state saved!");
 
     // Cleanup

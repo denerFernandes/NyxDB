@@ -41,7 +41,7 @@ NyxDB is a lightweight, high-performance vector database designed specifically f
 ### Basic Usage
 
 ```rust
-use vectra_db::{NyxDB, Metric};
+use nyx_db::{NyxDB, Metric};
 
 // Create an in-memory database
 let mut db = NyxDB::new_temp(Metric::Cosine);
@@ -60,7 +60,7 @@ for result in results {
 ### Persistent Storage
 
 ```rust
-use vectra_db::{NyxDB, Metric};
+use nyx_db::{NyxDB, Metric};
 
 // Create a persistent database
 let mut db = NyxDB::new("./my_vectors.db", 0, Metric::Euclidean, true)?;
@@ -75,7 +75,7 @@ Add to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-vectra-core = "0.1.0"
+nyx-core = "0.1.0"
 ```
 
 For detailed build instructions including mobile platforms, see [Build Instructions](docs/BUILD.md).
@@ -91,7 +91,7 @@ NyxDB provides a C-compatible FFI layer for integration with mobile platforms an
 cargo install cbindgen
 
 # Generate C headers
-cbindgen --config cbindgen.toml --crate vectra-core --output nyx_core.h
+cbindgen --config cbindgen.toml --crate nyx-core --output nyx_core.h
 ```
 
 ### Basic C Example
@@ -100,18 +100,18 @@ cbindgen --config cbindgen.toml --crate vectra-core --output nyx_core.h
 #include "nyx_core.h"
 
 // Create database
-NyxDBHandle* db = vectra_db_new(NULL, 0, METRIC_COSINE);
+NyxDBHandle* db = nyx_db_new(NULL, 0, METRIC_COSINE);
 
 // Insert vector
 float vector[] = {0.1f, 0.2f, 0.3f, 0.4f};
-vectra_db_insert(db, "doc1", vector, 4, NULL);
+nyx_db_insert(db, "doc1", vector, 4, NULL);
 
 // Search
 CSearchResult results[5];
-int num_results = vectra_db_search(db, vector, 4, 5, results, 5);
+int num_results = nyx_db_search(db, vector, 4, 5, results, 5);
 
 // Cleanup
-vectra_db_free(db);
+nyx_db_free(db);
 ```
 
 For complete FFI documentation with platform-specific examples, see [FFI Integration](docs/FFI.md).

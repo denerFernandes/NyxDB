@@ -36,7 +36,7 @@ All FFI functions use `extern "C"` linkage and are marked with `#[no_mangle]` fo
 cargo build --release
 
 # Generate C header file
-cbindgen --config cbindgen.toml --crate vectra-core --output nyx_core.h
+cbindgen --config cbindgen.toml --crate nyx-core --output nyx_core.h
 ```
 
 This produces:
@@ -409,7 +409,7 @@ void safe_db_destroy(SafeDatabase* safe_db) {
 ### Android (JNI)
 
 ```c
-// android_vectra.c
+// android_nyx.c
 #include <jni.h>
 #include "nyx_core.h"
 

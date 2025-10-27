@@ -19,7 +19,7 @@ Add NyxDB to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-vectra-core = "0.1.0"
+nyx-core = "0.1.0"
 ```
 
 ### Quick Start
