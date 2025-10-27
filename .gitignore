@@ -1,0 +1,51 @@
+# Rust
+/target/
+**/*.rs.bk
+*.pdb
+Cargo.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+
+# Database files
+*.db
+*.sled/
+/data/
+
+# Temporary files
+/tmp/
+*.tmp
+*.temp
+
+# Build artifacts
+*.dylib
+*.so
+*.dll
+*.a
+*.lib
+
+# Generated files
+vectra_core.h
+bindings.h
+
+# Benchmarks
+/criterion/
+
+# Examples output
+/examples/output/

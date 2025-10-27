@@ -1,0 +1,34 @@
+# Configuration for cbindgen to generate C headers
+
+language = "C"
+header = "/* Nyx-Core C API */\n/* Auto-generated with cbindgen */\n"
+include_version = true
+namespace = "NyxCore"
+tab_width = 4
+line_length = 100
+documentation = true
+documentation_style = "c99"
+
+[export]
+include = ["NyxDB", "CSearchResult", "NyxError"]
+exclude = []
+
+[parse]
+parse_deps = false
+include = ["nyx-core"]
+
+[fn]
+rename_args = "GeckoCase"
+must_use = "WARN"
+
+[struct]
+rename_fields = "GeckoCase"
+
+[enum]
+rename_variants = "GeckoCase"
+
+[defines]
+"target_os = ios" = "NYX_IOS"
+"target_os = android" = "NYX_ANDROID"
+"target_arch = aarch64" = "NYX_ARM64"
+"target_arch = x86_64" = "NYX_X64"
